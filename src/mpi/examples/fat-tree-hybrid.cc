@@ -550,10 +550,10 @@ main(int argc, char* argv[])
     uint32_t nAgg = conf::k / 2;  // number of aggregation switch in a pod
     uint32_t nEdge = conf::k / 2; // number of edge switch in a pod
     uint32_t nHost = conf::k / 2; // number of hosts under a switch
-    NodeContainer core = new NodeContainer[nGroup];
-    NodeContainer agg = new NodeContainer[nPod];
-    NodeContainer edge = new NodeContainer[nPod];
-    NodeContainer host = new NodeContainer[nPod + nEdge];
+    NodeContainer* core = new NodeContainer[nGroup];
+    NodeContainer* agg = new NodeContainer[nPod];
+    NodeContainer* edge = new NodeContainer[nPod];
+    NodeContainer* host = new NodeContainer[nPod * nEdge];
 
     // create nodes
     for (uint32_t i = 0; i < nGroup; i++)
