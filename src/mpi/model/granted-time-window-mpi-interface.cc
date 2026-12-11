@@ -26,6 +26,8 @@
 #include "ns3/simulator-impl.h"
 #include "ns3/simulator.h"
 #ifdef NS3_MTP
+#include "hybrid-simulator-impl.h"
+
 #include "ns3/mtp-interface.h"
 #endif
 
@@ -309,15 +311,22 @@ GrantedTimeWindowMpiInterface::ReceiveMessages()
 
         // Schedule the rx event
 #ifdef NS3_MTP
-        MtpInterface::GetSystem(pNode->GetSystemId() >> 16)
-            ->ScheduleAt(pNode->GetId(), rxTime, MakeEvent(&MpiReceiver::Receive, pMpiRec, p));
-#else
-        Simulator::ScheduleWithContext(pNode->GetId(),
-                                       rxTime - Simulator::Now(),
-                                       &MpiReceiver::Receive,
-                                       pMpiRec,
-                                       p);
+        // Only the hybrid simulator has logical processes; the distributed
+        // simulator of an --enable-mtp build schedules as in ns-3
+        if (Simulator::GetImplementation()->GetInstanceTypeId() == HybridSimulatorImpl::GetTypeId())
+        {
+            MtpInterface::GetSystem(pNode->GetSystemId() >> 16)
+                ->ScheduleAt(pNode->GetId(), rxTime, MakeEvent(&MpiReceiver::Receive, pMpiRec, p));
+        }
+        else
 #endif
+        {
+            Simulator::ScheduleWithContext(pNode->GetId(),
+                                           rxTime - Simulator::Now(),
+                                           &MpiReceiver::Receive,
+                                           pMpiRec,
+                                           p);
+        }
 
         // Re-queue the next read
         MPI_Irecv(g_pRxBuffers[index],
