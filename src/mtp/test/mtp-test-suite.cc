@@ -106,7 +106,7 @@ class MtpTestSuite : public TestSuite
                  const std::string postCmd = "",
                  const Duration duration = Duration::QUICK,
                  const bool shouldNotErr = true)
-        : TestSuite(name, EXAMPLE)
+        : TestSuite(name, Type::EXAMPLE)
     {
         AddTestCase(new MtpTestCase(name, program, dataDir, args, postCmd, shouldNotErr), duration);
     }
