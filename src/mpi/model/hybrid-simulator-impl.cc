@@ -460,7 +460,7 @@ HybridSimulatorImpl::Partition()
                     {
                         Ptr<Node> remote = channel->GetDevice(j)->GetNode();
                         // if it's not visited, and not remote, add it to the current partition
-                        if (!visited[remote->GetId()] && node->GetSystemId() == m_myId)
+                        if (!visited[remote->GetId()] && remote->GetSystemId() == m_myId)
                         {
                             q.push(remote);
                         }
@@ -519,6 +519,13 @@ HybridSimulatorImpl::Partition()
         {
             ScheduleWithContext(ev.key.m_context, TimeStep(ev.key.m_ts), ev.impl);
         }
+    }
+
+    // The events above for the nodes of the new LPs are in their mailboxes;
+    // take them in now, so that the first CalculateSmallestTime() sees them
+    for (uint32_t i = 1; i <= systemCount; i++)
+    {
+        MtpInterface::GetSystem(i)->ReceiveMessages();
     }
 }
 

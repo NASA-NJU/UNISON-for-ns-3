@@ -1,3 +1,8 @@
+set(mtp_mpi_libraries)
+if(${ENABLE_MPI})
+  set(mtp_mpi_libraries MPI::MPI_CXX)
+endif()
+
 set(example_as_test_suite)
 if(${ENABLE_EXAMPLES})
   if(${ENABLE_MPI})
@@ -21,6 +26,6 @@ build_lib(
     model/logical-process.h
     model/mtp-interface.h
     model/multithreaded-simulator-impl.h
-  LIBRARIES_TO_LINK ${libnetwork}
+  LIBRARIES_TO_LINK ${libnetwork} ${mtp_mpi_libraries}
   TEST_SOURCES ${example_as_test_suite}
 )
