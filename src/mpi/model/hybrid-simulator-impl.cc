@@ -460,7 +460,7 @@ HybridSimulatorImpl::Partition()
                     {
                         Ptr<Node> remote = channel->GetDevice(j)->GetNode();
                         // if it's not visited, and not remote, add it to the current partition
-                        if (!visited[remote->GetId()] && node->GetSystemId() == m_myId)
+                        if (!visited[remote->GetId()] && remote->GetSystemId() == m_myId)
                         {
                             q.push(remote);
                         }
